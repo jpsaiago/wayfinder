@@ -2,6 +2,7 @@
 export default {
 	useTabs: true,
 	trailingComma: "all",
+	semi: true,
 	plugins: [
 		"prettier-plugin-svelte",
 		"prettier-plugin-tailwindcss",
@@ -17,10 +18,15 @@ export default {
 	],
 	importOrder: [
 		"<TYPES>^(node:)",
+		" ",
 		"<TYPES>",
+		"",
 		"<TYPES>^[.]",
+		"",
 		"<BUILTIN_MODULES>",
+		"",
 		"<THIRD_PARTY_MODULES>",
+		"",
 		"^[.]",
 	],
 	importOrderParserPlugins: ["typescript", "jsx", "decorators-legacy"],

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Application } from "../../types/application";
+
 	import { STATUS_STYLES } from "../../styles/statusStyles";
 	import {
 		CONTRACT_TYPE_CHIP,
@@ -24,7 +25,7 @@
 </script>
 
 <div
-	class="w-full cursor-grab rounded-xs border bg-white p-3 shadow-sm transition-colors duration-200 active:cursor-grabbing dark:bg-slate-800 {STATUS_STYLES[
+	class="w-full cursor-grab rounded-xs border bg-white p-3 shadow-sm transition-colors duration-200 active:cursor-grabbing dark:bg-mist-800 {STATUS_STYLES[
 		application.status
 	].border}"
 	class:opacity-40={isDragging}

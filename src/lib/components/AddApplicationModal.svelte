@@ -4,6 +4,7 @@
 		ContractType,
 		WorkMode,
 	} from "../types/application";
+
 	import { addApplication } from "../state/applications.svelte";
 	import { CONTRACT_TYPE_LABELS, WORK_MODE_LABELS } from "../styles/tagStyles";
 	import {
@@ -51,9 +52,6 @@
 	}
 
 	function handleDialogClick(event: MouseEvent) {
-		// A click that lands on the backdrop (not any child) reports the
-		// dialog itself as the target, since the dialog's padding is 0 and
-		// the inner card fills its content box exactly.
 		if (event.target === dialogEl) closeModal();
 	}
 
@@ -83,21 +81,21 @@
 	bind:this={dialogEl}
 	onclose={() => (open = false)}
 	onclick={handleDialogClick}
-	class="m-auto max-h-[85vh] w-full max-w-lg overflow-y-auto border-0 bg-transparent p-0 backdrop:bg-slate-900/50"
+	class="m-auto max-h-[85vh] w-full max-w-lg overflow-y-auto border-0 bg-transparent p-0 backdrop:bg-mist-900/50"
 >
 	<form
 		onsubmit={handleSubmit}
-		class="flex flex-col gap-4 rounded-sm bg-white p-6 shadow-xl dark:bg-slate-800"
+		class="flex flex-col gap-4 rounded-sm bg-white p-6 shadow-xl dark:bg-stone-800"
 	>
 		<div class="flex items-center justify-between">
-			<h2 class="text-lg font-semibold text-slate-900 dark:text-white">
+			<h2 class="text-lg font-semibold text-stone-900 dark:text-white">
 				Add application
 			</h2>
 			<button
 				type="button"
 				onclick={closeModal}
 				aria-label="Close"
-				class="cursor-pointer text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300"
+				class="cursor-pointer text-stone-400 hover:text-stone-600 dark:text-stone-500 dark:hover:text-stone-300"
 			>
 				✕
 			</button>
@@ -105,33 +103,33 @@
 
 		<div class="grid gap-4 sm:grid-cols-2">
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 dark:text-stone-300"
 			>
 				Company *
 				<input
 					bind:value={form.company}
 					required
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-amber-500 dark:focus:ring-amber-900/40"
 				/>
 			</label>
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 dark:text-stone-300"
 			>
 				Role *
 				<input
 					bind:value={form.role}
 					required
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
 				/>
 			</label>
 
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 dark:text-stone-300"
 			>
 				Status
 				<select
 					bind:value={form.status}
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 capitalize outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 capitalize outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
 				>
 					{#each APPLICATION_STATUSES as status (status)}
 						<option value={status}>{status}</option>
@@ -139,23 +137,23 @@
 				</select>
 			</label>
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 dark:text-stone-300"
 			>
 				Date applied
 				<input
 					type="date"
 					bind:value={form.appliedOn}
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 scheme-light outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:scheme-dark dark:focus:border-blue-500 dark:focus:ring-blue-900/40 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:rounded [&::-webkit-calendar-picker-indicator]:p-1 [&::-webkit-calendar-picker-indicator]:opacity-60 [&::-webkit-calendar-picker-indicator]:transition-opacity hover:[&::-webkit-calendar-picker-indicator]:opacity-100"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 scheme-light outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:scheme-dark dark:focus:border-blue-500 dark:focus:ring-blue-900/40 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:rounded [&::-webkit-calendar-picker-indicator]:p-1 [&::-webkit-calendar-picker-indicator]:opacity-60 [&::-webkit-calendar-picker-indicator]:transition-opacity hover:[&::-webkit-calendar-picker-indicator]:opacity-100"
 				/>
 			</label>
 
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 dark:text-stone-300"
 			>
 				Work mode
 				<select
 					bind:value={form.workMode}
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
 				>
 					<option value="">—</option>
 					{#each WORK_MODES as mode (mode)}
@@ -164,12 +162,12 @@
 				</select>
 			</label>
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 dark:text-stone-300"
 			>
 				Contract type
 				<select
 					bind:value={form.contractType}
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
 				>
 					<option value="">—</option>
 					{#each CONTRACT_TYPES as type (type)}
@@ -179,46 +177,46 @@
 			</label>
 
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 dark:text-stone-300"
 			>
 				Location
 				<input
 					bind:value={form.location}
 					placeholder="São Paulo, SP"
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
 				/>
 			</label>
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 dark:text-stone-300"
 			>
 				Salary
 				<input
 					bind:value={form.salary}
 					placeholder="R$ 12.000/mo"
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
 				/>
 			</label>
 
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 sm:col-span-2 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 sm:col-span-2 dark:text-stone-300"
 			>
 				Job URL
 				<input
 					bind:value={form.jobUrl}
 					type="url"
 					placeholder="https://..."
-					class="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
 				/>
 			</label>
 
 			<label
-				class="flex flex-col gap-1 text-sm font-medium text-slate-600 sm:col-span-2 dark:text-slate-300"
+				class="flex flex-col gap-1 text-sm font-medium text-stone-600 sm:col-span-2 dark:text-stone-300"
 			>
 				Notes
 				<textarea
 					bind:value={form.notes}
 					rows="3"
-					class="resize-none rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
+					class="resize-none rounded-md border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-100 dark:focus:border-blue-500 dark:focus:ring-blue-900/40"
 				></textarea>
 			</label>
 		</div>
@@ -227,13 +225,13 @@
 			<button
 				type="button"
 				onclick={closeModal}
-				class="cursor-pointer rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700"
+				class="cursor-pointer rounded-md border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-100 dark:border-stone-600 dark:text-stone-300 dark:hover:bg-stone-700"
 			>
 				Cancel
 			</button>
 			<button
 				type="submit"
-				class="cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+				class="cursor-pointer rounded-md bg-amber-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
 			>
 				Add job
 			</button>

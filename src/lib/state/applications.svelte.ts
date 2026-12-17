@@ -4,6 +4,7 @@ import type {
 	NewApplication,
 	UpdateApplication,
 } from "../types/application";
+
 import { invoke } from "@tauri-apps/api/core";
 
 export const applications: Application[] = $state([]);
@@ -21,40 +22,6 @@ export async function loadApplications() {
 		applications.splice(0, applications.length, ...result);
 	} catch (e) {
 		applicationsState.error = String(e);
-		applications.splice(
-			0,
-			applications.length,
-			{
-				id: 1,
-				company: "Acme Corp",
-				role: "Frontend Engineer",
-				status: "applied",
-				job_url: null,
-				location: "Remote",
-				work_mode: "remote",
-				contract_type: "pj",
-				salary: null,
-				applied_on: "2026-11-10",
-				notes: null,
-				created_at: "",
-				updated_at: "",
-			},
-			{
-				id: 2,
-				company: "Globex",
-				role: "Backend Engineer",
-				status: "applied",
-				job_url: null,
-				location: "São Paulo",
-				work_mode: "hybrid",
-				contract_type: "clt",
-				salary: null,
-				applied_on: "2026-11-09",
-				notes: null,
-				created_at: "",
-				updated_at: "",
-			},
-		);
 	} finally {
 		applicationsState.loading = false;
 	}
